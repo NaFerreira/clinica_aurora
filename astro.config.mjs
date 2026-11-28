@@ -7,6 +7,14 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
+  // GitHub Pages (site de projeto): o site é publicado em
+  // https://naferreira.github.io/clinica_aurora/
+  // `site` é a origem, `base` é a subpasta do repositório.
+  // Sem o `base`, os caminhos absolutos do build (/_astro/...) apontariam
+  // para a raiz do domínio e o CSS não carregaria.
+  site: 'https://naferreira.github.io',
+  base: '/clinica_aurora',
+
   // A integração do React fica desativada enquanto não houver ilha React:
   // com ela ativa, o build emite um client.js de ~215 KB que nenhuma
   // página referencia. React continua instalado no projeto — para usar,

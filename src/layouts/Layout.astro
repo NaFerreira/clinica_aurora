@@ -10,6 +10,11 @@ const {
   title = 'Clínica Aurora Odontologia — Barretos, SP',
   description = 'Odontologia acolhedora em Barretos: limpeza, ortodontia, canal, cáries e manutenção de aparelho. Agende sua avaliação inicial sem custo.',
 } = Astro.props;
+
+// BASE_URL traz o `base` configurado (ex.: /clinica_aurora), porém sem
+// barra final. Normalizamos para montar caminhos de assets corretos tanto
+// no GitHub Pages quanto no servidor de desenvolvimento.
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <!doctype html>
@@ -28,8 +33,9 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <!-- BASE_URL inclui o `base` do GitHub Pages, mas sem barra final. -->
+    <link rel="icon" type="image/svg+xml" href={`${baseUrl}/favicon.svg`} />
+    <link rel="icon" href={`${baseUrl}/favicon.ico`} sizes="32x32" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

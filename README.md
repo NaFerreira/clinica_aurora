@@ -67,9 +67,19 @@ src/
 
 O conteúdo da clínica fica todo em `src/data/clinic.ts`. Para trocar textos, serviços ou horários, edite apenas esse arquivo.
 
-## Deploy
+## Deploy (GitHub Pages)
 
-O build é 100% estático. `npm run build` gera a pasta `dist/`, que pode ser publicada em Netlify, Vercel, Cloudflare Pages ou GitHub Pages sem configuração adicional.
+O site é publicado automaticamente em <https://naferreira.github.io/clinica_aurora/> a cada push na branch `main`.
+
+1. No repositório, abra **Settings → Pages → Build and deployment** e escolha **GitHub Actions** como *Source*.
+2. Em **Settings → Secrets and variables → Actions**, cadastre:
+   - **Variables → New repository variable**: `CLINIC_ADDRESS` — endereço exibido na página.
+   - **Secrets → New repository secret**: `GOOGLE_MAPS_API_KEY` — chave da Maps Embed API.
+3. Faça push na `main` ou dispare o workflow manualmente na aba **Actions**.
+
+O workflow `.github/workflows/deploy.yml` instala as dependências, roda `npm run build` e publica o conteúdo de `dist/`. As opções `site` e `base` em `astro.config.mjs` garantem que CSS e favicons carreguem corretamente na subpasta `/clinica_aurora/`. Variáveis não cadastradas usam os valores padrão de `astro.config.mjs`.
+
+O build também pode ser publicado em Netlify, Vercel ou Cloudflare Pages.
 
 ## Autor
 

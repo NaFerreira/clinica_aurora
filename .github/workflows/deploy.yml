@@ -1,0 +1,61 @@
+name: Deploy to GitHub Pages
+
+on:
+  # Publica automaticamente a cada push na branch principal.
+  push:
+    branches: [main]
+  # Permite disparar manualmente na aba Actions do repositório.
+  workflow_dispatch:
+
+# Permissões necessárias para clonar o repo e publicar no Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Evita dois deploys simultâneos; não cancela um deploy em andamento.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v7
+
+      - name: Carregar variáveis de ambiente
+        env:
+          CLINIC_ADDRESS_INPUT: ${{ vars.CLINIC_ADDRESS }}
+          GOOGLE_MAPS_API_KEY_INPUT: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+        run: |
+          # Só exporta quando o valor existe no repositório. Assim, se a
+          # variável ainda não tiver sido cadastrada, o default definido em
+          # astro.config.mjs continua sendo usado no build.
+          if [ -n "$CLINIC_ADDRESS_INPUT" ]; then
+            {
+              echo 'CLINIC_ADDRESS<<__ASTRO_ENV_EOF__'
+              printf '%s\n' "$CLINIC_ADDRESS_INPUT"
+              echo '__ASTRO_ENV_EOF__'
+            } >> "$GITHUB_ENV"
+          fi
+          if [ -n "$GOOGLE_MAPS_API_KEY_INPUT" ]; then
+            echo "GOOGLE_MAPS_API_KEY=$GOOGLE_MAPS_API_KEY_INPUT" >> "$GITHUB_ENV"
+          fi
+
+      # A action oficial instala as dependências, roda `npm run build`
+      # e gera o artefato que será publicado (pasta dist/).
+      - name: Instalar, compilar e preparar o site
+        uses: withastro/action@v6
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
