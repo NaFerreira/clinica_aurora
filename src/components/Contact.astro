@@ -1,0 +1,61 @@
+---
+import { clinic } from '../data/clinic';
+import Icon from './Icon.astro';
+---
+
+<section id="contato" class="px-5 pb-20 sm:px-8 lg:pb-28">
+  <div class="mx-auto max-w-6xl">
+    <div
+      class="relative overflow-hidden rounded-[2.5rem] bg-brand-dark px-8 py-14 text-center sm:px-12 lg:py-20"
+    >
+      <!-- Enfeites -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -left-24 -top-24 size-72 rounded-full bg-brand/40 blur-3xl"
+      >
+      </div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -bottom-28 -right-16 size-72 rounded-full bg-brand-soft/20 blur-3xl"
+      >
+      </div>
+
+      <div class="relative mx-auto max-w-2xl">
+        <p class="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-brand-soft">
+          Vamos começar
+        </p>
+
+        <h2 class="mt-4 text-3xl leading-tight text-white text-balance sm:text-4xl">
+          Seu sorriso merece uma conversa sem pressa.
+        </h2>
+
+        <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/75 text-pretty">
+          Agende sua avaliação inicial sem custo. A gente escuta, examina e explica — você
+          decide o próximo passo com calma.
+        </p>
+
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <a
+            href={clinic.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-brand-dark transition-colors hover:bg-brand-tint"
+          >
+            <Icon name="phone" class="size-4" />
+            Falar no WhatsApp
+          </a>
+          <a
+            href={clinic.phoneHref}
+            class="inline-flex items-center justify-center rounded-full border border-white/55 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white/80 hover:bg-white/10"
+          >
+            Ligar: {clinic.phoneDisplay}
+          </a>
+        </div>
+
+        <p class="mt-5 text-xs text-white/75">
+          Segunda a sexta, 08h às 18h · Sábado, 08h às 12h
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

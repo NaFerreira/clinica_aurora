@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens — Tailwind v4 (@theme)
+   Cada token gera utilitários: bg-brand, text-ink, font-display, shadow-soft...
+   ========================================================================== */
+@theme {
+  /* Cores */
+  --color-canvas: #ffffff;
+  --color-surface: #f5faf8;
+  --color-cream: #fbf3e6;
+  --color-line: #e3ece9;
+
+  --color-ink: #12312c;
+  --color-muted: #5b6f6b;
+
+  --color-brand: #0e7c6b;
+  --color-brand-dark: #0a5c50;
+  --color-brand-soft: #8fd3c7;
+  --color-brand-tint: #e6f4f1;
+
+  /* Tipografia */
+  --font-display: "Fraunces", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial,
+    sans-serif;
+
+  /* Sombras */
+  --shadow-soft: 0 1px 2px rgb(18 49 44 / 0.04), 0 16px 40px -16px rgb(18 49 44 / 0.16);
+  --shadow-card: 0 1px 2px rgb(18 49 44 / 0.05), 0 8px 24px -12px rgb(18 49 44 / 0.1);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Compensa o header sticky ao navegar por âncoras */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 0.375rem;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-soft);
+    color: var(--color-ink);
+  }
+
+  /* Respeita quem prefere menos movimento */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

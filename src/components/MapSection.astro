@@ -1,0 +1,138 @@
+---
+import { CLINIC_ADDRESS, GOOGLE_MAPS_API_KEY } from 'astro:env/client';
+import { clinic } from '../data/clinic';
+import Icon from './Icon.astro';
+
+const address = CLINIC_ADDRESS;
+// O mapa mostra apenas a cidade — o endereço exibido é fictício.
+const mapQuery = encodeURIComponent(`${clinic.city}, ${clinic.state}, Brasil`);
+const key = GOOGLE_MAPS_API_KEY?.trim();
+
+// Embed API oficial do Google Maps.
+// Sem chave configurada, mostramos um cartão com link direto.
+const embedSrc = key
+  ? `https://www.google.com/maps/embed/v1/place?key=${key}&q=${mapQuery}&zoom=13&language=pt-BR`
+  : null;
+
+const searchHref = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+const directionsHref = `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`;
+---
+
+<section id="localizacao" class="bg-surface/60 px-5 py-20 sm:px-8 lg:py-28">
+  <div
+    class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-14"
+  >
+    <!-- Informações -->
+    <div>
+      <p class="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-brand-dark">
+        Onde estamos
+      </p>
+
+      <h2 class="mt-4 text-3xl leading-tight text-ink text-balance sm:text-4xl">
+        Fácil de chegar, no bairro {clinic.neighborhood}.
+      </h2>
+
+      <p class="mt-4 max-w-md text-base leading-relaxed text-muted text-pretty">
+        Estamos em {clinic.city} — {clinic.state}, com estacionamento na rua e acesso sem
+        escadas. Se preferir, mande uma mensagem que enviamos o ponto exato.
+      </p>
+
+      <div class="mt-8 space-y-6">
+        <div class="flex gap-3">
+          <span class="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-canvas text-brand shadow-card">
+            <Icon name="pin" class="size-4" />
+          </span>
+          <div>
+            <p class="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted">
+              Endereço
+            </p>
+            <address class="mt-1 text-sm not-italic leading-relaxed text-ink">
+              {address}
+            </address>
+          </div>
+        </div>
+
+        <div class="flex gap-3">
+          <span class="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-canvas text-brand shadow-card">
+            <Icon name="clock" class="size-4" />
+          </span>
+          <div>
+            <p class="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted">
+              Horários
+            </p>
+            <ul class="mt-1 space-y-1">
+              {
+                clinic.hours.map((slot) => (
+                  <li class="flex gap-2 text-sm text-ink">
+                    <span class="text-muted">{slot.days}</span>
+                    <span class="text-line">·</span>
+                    <span>{slot.time}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a
+          href={directionsHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-card transition-colors hover:bg-brand-dark"
+        >
+          Traçar rota
+          <Icon name="arrow-right" class="size-4" />
+        </a>
+        <a
+          href={clinic.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-full border border-line bg-canvas px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-brand-soft hover:bg-surface"
+        >
+          Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- Mapa -->
+    <div class="overflow-hidden rounded-[2rem] border border-line bg-canvas shadow-soft">
+      <div class="aspect-4/3 w-full">
+        {
+          embedSrc ? (
+            <iframe
+              src={embedSrc}
+              title={`Mapa com a localização da ${clinic.name}`}
+              class="h-full w-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            />
+          ) : (
+            <div class="flex h-full flex-col items-center justify-center gap-4 bg-gradient-to-br from-brand-tint/70 via-canvas to-cream p-8 text-center">
+              <span class="grid size-12 place-items-center rounded-full bg-canvas text-brand shadow-card">
+                <Icon name="pin" class="size-6" />
+              </span>
+              <div>
+                <p class="font-display text-xl text-ink">Veja no mapa</p>
+                <p class="mt-1 text-sm text-muted">
+                  Abra a localização no Google Maps para conferir a rota.
+                </p>
+              </div>
+              <a
+                href={searchHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+              >
+                Abrir no Google Maps
+                <Icon name="arrow-right" class="size-4" />
+              </a>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

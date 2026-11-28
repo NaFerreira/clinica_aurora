@@ -1,0 +1,101 @@
+---
+import { CLINIC_ADDRESS } from 'astro:env/client';
+import { clinic } from '../data/clinic';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line bg-surface/60">
+  <div
+    class="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1.4fr_0.8fr_0.9fr_1.1fr]"
+  >
+    <!-- Marca -->
+    <div>
+      <p class="font-display text-xl leading-tight text-ink">Aurora</p>
+      <p class="text-[0.65rem] font-medium uppercase tracking-[0.2em] text-muted">
+        Odontologia
+      </p>
+      <p class="mt-4 max-w-xs text-sm leading-relaxed text-muted">
+        Odontologia acolhedora em {clinic.city} desde {clinic.foundedYear}. Cinco
+        especialidades, um time só.
+      </p>
+    </div>
+
+    <!-- Navegar -->
+    <nav aria-label="Rodapé">
+      <p class="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-ink">Navegar</p>
+      <ul class="mt-4 space-y-2.5">
+        {
+          clinic.nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-sm text-muted transition-colors hover:text-brand"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <!-- Horários -->
+    <div>
+      <p class="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-ink">Horários</p>
+      <ul class="mt-4 space-y-2.5">
+        {
+          clinic.hours.map((slot) => (
+            <li class="text-sm leading-snug text-muted">
+              <span class="block text-ink">{slot.days}</span>
+              {slot.time}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Contato -->
+    <div>
+      <p class="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-ink">Contato</p>
+      <ul class="mt-4 space-y-2.5 text-sm text-muted">
+        <li>
+          <address class="not-italic leading-relaxed">{CLINIC_ADDRESS}</address>
+        </li>
+        <li>
+          <a href={clinic.phoneHref} class="transition-colors hover:text-brand">
+            {clinic.phoneDisplay}
+          </a>
+        </li>
+        <li>
+          <a
+            href={clinic.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition-colors hover:text-brand"
+          >
+            WhatsApp
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${clinic.email}`} class="transition-colors hover:text-brand">
+            {clinic.email}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Barra final -->
+  <div class="border-t border-line">
+    <div
+      class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8"
+    >
+      <p>© {year} {clinic.name}. Todos os direitos reservados.</p>
+      <p>
+        Desenvolvido por <span class="font-medium text-ink">Natan Ferreira</span>
+      </p>
+      <p>Página de demonstração — dados fictícios, sem fins comerciais.</p>
+    </div>
+  </div>
+</footer>

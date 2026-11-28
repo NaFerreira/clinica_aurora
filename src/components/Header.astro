@@ -1,0 +1,123 @@
+---
+import { clinic } from '../data/clinic';
+---
+
+<header class="sticky top-0 z-50 border-b border-line/70 bg-canvas/85 backdrop-blur-md">
+  <div
+    class="mx-auto flex h-18 w-full max-w-6xl items-center justify-between gap-6 px-5 sm:px-8"
+  >
+    <!-- Logo -->
+    <a
+      href="#inicio"
+      class="flex items-center gap-2.5 rounded-xl"
+      aria-label={`${clinic.name} — início`}
+    >
+      <span class="grid size-10 place-items-center rounded-full bg-brand-tint text-brand">
+        <svg
+          viewBox="0 0 24 24"
+          class="size-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 3.6c-1.3 0-2.1.7-3.1.7S7 3.6 6 4.4C4.5 5.7 4.8 8.2 5.3 10.3c.3 1.4.6 2.6.9 4 .3 1.8.4 3.8 1.3 5 .8 1.1 2 1 2.4-.3.3-1 .4-2.3.6-3.4.2-1.2.8-1.9 1.5-1.9s1.3.7 1.5 1.9c.2 1.1.3 2.4.6 3.4.4 1.3 1.6 1.4 2.4.3.9-1.2 1-3.2 1.3-5 .3-1.4.6-2.6.9-4 .5-2.1.8-4.6-.7-5.9C17 3.6 16.1 4.3 15.1 4.3S13.3 3.6 12 3.6Z"
+          />
+        </svg>
+      </span>
+      <span class="leading-tight">
+        <span class="block font-display text-lg text-ink">Aurora</span>
+        <span class="block text-[0.65rem] font-medium uppercase tracking-[0.2em] text-muted">
+          Odontologia
+        </span>
+      </span>
+    </a>
+
+    <!-- Navegação desktop -->
+    <nav class="hidden md:block" aria-label="Navegação principal">
+      <ul class="flex items-center gap-1">
+        {
+          clinic.nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="rounded-full px-4 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-ink"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <!-- Ações -->
+    <div class="flex items-center gap-2">
+      <a
+        href="#contato"
+        class="hidden rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-card transition-colors hover:bg-brand-dark sm:inline-flex"
+      >
+        Agendar avaliação
+      </a>
+
+      <!-- Menu mobile nativo, sem JavaScript -->
+      <details class="relative md:hidden" data-mobile-menu>
+        <summary
+          class="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-line text-ink [&::-webkit-details-marker]:hidden"
+        >
+          <span class="sr-only">Abrir menu</span>
+          <svg
+            viewBox="0 0 24 24"
+            class="size-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </summary>
+
+        <div
+          class="absolute right-0 top-[calc(100%+0.6rem)] w-60 rounded-2xl border border-line bg-canvas p-2 shadow-soft"
+        >
+          <ul class="flex flex-col">
+            {
+              clinic.nav.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="block rounded-xl px-4 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-ink"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <a
+            href="#contato"
+            class="mt-1 block rounded-xl bg-brand px-4 py-2.5 text-center text-sm font-semibold text-white"
+          >
+            Agendar avaliação
+          </a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Fecha o menu mobile ao escolher uma seção.
+  // Custo: poucas linhas, sem framework no cliente.
+  const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
+  menu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      menu.open = false;
+    });
+  });
+</script>

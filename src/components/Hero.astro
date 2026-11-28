@@ -1,0 +1,149 @@
+---
+import { clinic } from '../data/clinic';
+---
+
+<section id="inicio" class="relative overflow-hidden">
+  <!-- Halo decorativo -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -right-40 -top-48 size-[38rem] rounded-full bg-brand-tint/70 blur-3xl"
+  >
+  </div>
+
+  <div
+    class="relative mx-auto grid w-full max-w-6xl items-center gap-16 px-5 pb-24 pt-14 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pb-32 lg:pt-20"
+  >
+    <!-- Texto -->
+    <div class="max-w-xl">
+      <p
+        class="inline-flex items-center gap-2 rounded-full border border-brand-soft/60 bg-brand-tint/70 px-4 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-brand-dark"
+      >
+        <span class="size-1.5 rounded-full bg-brand"></span>
+        Avaliação inicial sem custo
+      </p>
+
+      <h1 class="mt-6 text-4xl leading-[1.08] text-ink text-balance sm:text-5xl lg:text-[3.4rem]">
+        Cuidar do seu sorriso pode ser <span class="text-brand">leve e tranquilo</span>.
+      </h1>
+
+      <p class="mt-5 max-w-lg text-lg leading-relaxed text-muted text-pretty">
+        Na {clinic.name}, em {clinic.city}, cada atendimento começa com escuta. Explicamos o
+        que você tem, quais são as opções e quanto custa — antes de qualquer procedimento.
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a
+          href="#contato"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-card transition-colors hover:bg-brand-dark"
+        >
+          Agendar avaliação inicial
+          <svg
+            viewBox="0 0 24 24"
+            class="size-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+
+        <a
+          href="#servicos"
+          class="inline-flex items-center justify-center rounded-full border border-line bg-canvas px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-brand-soft hover:bg-surface"
+        >
+          Conhecer os serviços
+        </a>
+      </div>
+
+      <p class="mt-6 text-sm text-muted">
+        Atendimento humanizado · Ortodontia · Endodontia · Prevenção
+      </p>
+    </div>
+
+    <!-- Visual -->
+    <div class="relative mx-auto w-full max-w-sm pb-8 lg:max-w-md">
+      <div
+        class="relative aspect-5/6 overflow-hidden rounded-[2.5rem] border border-line bg-gradient-to-br from-brand-tint via-surface to-cream shadow-soft"
+      >
+        <div
+          aria-hidden="true"
+          class="absolute -right-16 -top-16 size-64 rounded-full bg-brand-soft/25 blur-2xl"
+        >
+        </div>
+        <div
+          aria-hidden="true"
+          class="absolute -bottom-20 -left-12 size-64 rounded-full bg-brand/10 blur-2xl"
+        >
+        </div>
+
+        <!-- Arcos -->
+        <svg
+          viewBox="0 0 200 200"
+          class="absolute inset-x-0 bottom-0 h-[62%] w-full text-brand-soft/60"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M-10 200C-10 130 40 74 100 74s110 56 110 126" stroke="currentColor" stroke-width="1.5"></path>
+          <path
+            d="M20 200c0-50 36-90 80-90s80 40 80 90"
+            stroke="currentColor"
+            stroke-width="1.5"
+            opacity="0.55"></path>
+        </svg>
+
+        <!-- Dente -->
+        <svg
+          viewBox="0 0 24 24"
+          class="absolute left-1/2 top-[45%] w-28 -translate-x-1/2 -translate-y-1/2 text-brand sm:w-32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.1"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 3.6c-1.3 0-2.1.7-3.1.7S7 3.6 6 4.4C4.5 5.7 4.8 8.2 5.3 10.3c.3 1.4.6 2.6.9 4 .3 1.8.4 3.8 1.3 5 .8 1.1 2 1 2.4-.3.3-1 .4-2.3.6-3.4.2-1.2.8-1.9 1.5-1.9s1.3.7 1.5 1.9c.2 1.1.3 2.4.6 3.4.4 1.3 1.6 1.4 2.4.3.9-1.2 1-3.2 1.3-5 .3-1.4.6-2.6.9-4 .5-2.1.8-4.6-.7-5.9C17 3.6 16.1 4.3 15.1 4.3S13.3 3.6 12 3.6Z"
+          ></path>
+        </svg>
+
+        <!-- Brilhos -->
+        <svg
+          viewBox="0 0 24 24"
+          class="absolute right-10 top-14 size-5 text-brand-soft"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6z" opacity="0.75"></path>
+        </svg>
+        <svg
+          viewBox="0 0 24 24"
+          class="absolute left-12 top-24 size-3 text-brand/40"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6z"></path>
+        </svg>
+      </div>
+
+      <!-- Cartão flutuante -->
+      <div
+        class="absolute -bottom-1 left-1/2 flex w-[86%] -translate-x-1/2 items-center justify-between gap-3 rounded-2xl border border-line bg-canvas/95 px-4 py-3 shadow-card backdrop-blur"
+      >
+        <div>
+          <p class="font-display text-xl leading-none text-brand">+12 anos</p>
+          <p class="mt-1 text-[0.65rem] uppercase tracking-[0.14em] text-muted">em Barretos</p>
+        </div>
+        <div class="h-8 w-px bg-line"></div>
+        <div class="text-right">
+          <p class="text-sm font-semibold text-ink">Avaliação</p>
+          <p class="text-[0.65rem] uppercase tracking-[0.14em] text-muted">sem custo</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,75 @@
+---
+import { clinic } from '../data/clinic';
+import Icon from './Icon.astro';
+---
+
+<section id="campanha" class="px-5 pb-20 sm:px-8 lg:pb-28">
+  <div class="mx-auto max-w-6xl">
+    <div
+      class="relative overflow-hidden rounded-[2.5rem] border border-line bg-cream p-8 sm:p-12 lg:p-16"
+    >
+      <!-- Enfeites -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-brand-soft/25 blur-3xl"
+      >
+      </div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -bottom-32 -left-20 size-72 rounded-full bg-white/60 blur-3xl"
+      >
+      </div>
+
+      <div class="relative grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+        <!-- Texto -->
+        <div>
+          <p
+            class="inline-flex items-center gap-2 rounded-full border border-brand-soft/70 bg-canvas/70 px-4 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-brand-dark"
+          >
+            <span class="size-1.5 rounded-full bg-brand"></span>
+            {clinic.campaign.eyebrow}
+          </p>
+
+          <h2 class="mt-5 text-3xl leading-tight text-ink text-balance sm:text-4xl">
+            {clinic.campaign.title}
+          </h2>
+
+          <p class="mt-4 max-w-lg text-base leading-relaxed text-muted text-pretty">
+            {clinic.campaign.text}
+          </p>
+
+          <a
+            href={clinic.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-card transition-colors hover:bg-brand-dark"
+          >
+            Quero agendar minha avaliação
+            <Icon name="arrow-right" class="size-4" />
+          </a>
+
+          <p class="mt-4 max-w-md text-xs leading-relaxed text-muted">
+            {clinic.campaign.note}
+          </p>
+        </div>
+
+        <!-- Benefícios -->
+        <ul class="space-y-3">
+          {
+            clinic.campaign.benefits.map((benefit) => (
+              <li class="flex items-start gap-3 rounded-2xl border border-line bg-canvas/80 p-4 backdrop-blur-sm">
+                <span class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-brand-tint text-brand">
+                  <Icon name="check" class="size-4" />
+                </span>
+                <div>
+                  <p class="text-sm font-semibold text-ink">{benefit.title}</p>
+                  <p class="mt-0.5 text-sm leading-relaxed text-muted">{benefit.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

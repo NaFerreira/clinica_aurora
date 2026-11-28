@@ -1,0 +1,94 @@
+---
+/**
+ * Ícones em SVG inline — sem dependência externa.
+ * Uso: <Icon name="heart" class="size-5" />
+ */
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className = 'size-5' } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 24 24"
+  class={className}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {name === 'sparkle' && (
+    <>
+      <path d="M11 4l1.7 4.3L17 10l-4.3 1.7L11 16l-1.7-4.3L5 10l4.3-1.7z" />
+      <path d="M18 3.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z" />
+    </>
+  )}
+
+  {name === 'braces' && (
+    <>
+      <path d="M3 12h18" />
+      <rect x="5.5" y="9" width="3" height="6" rx="0.8" />
+      <rect x="10.5" y="9" width="3" height="6" rx="0.8" />
+      <rect x="15.5" y="9" width="3" height="6" rx="0.8" />
+    </>
+  )}
+
+  {name === 'canal' && (
+    <>
+      <path d="M12 3.6c-1.3 0-2.1.7-3.1.7S7 3.6 6 4.4C4.5 5.7 4.8 8.2 5.3 10.3c.3 1.4.6 2.6.9 4 .3 1.8.4 3.8 1.3 5 .8 1.1 2 1 2.4-.3.3-1 .4-2.3.6-3.4.2-1.2.8-1.9 1.5-1.9s1.3.7 1.5 1.9c.2 1.1.3 2.4.6 3.4.4 1.3 1.6 1.4 2.4.3.9-1.2 1-3.2 1.3-5 .3-1.4.6-2.6.9-4 .5-2.1.8-4.6-.7-5.9C17 3.6 16.1 4.3 15.1 4.3S13.3 3.6 12 3.6Z" />
+      <path d="M12 9v4.5" />
+    </>
+  )}
+
+  {name === 'shield' && (
+    <>
+      <path d="M12 3.2l7 2.8v5.6c0 4.1-2.9 7.3-7 9-4.1-1.7-7-4.9-7-9V6z" />
+      <path d="M9 11.8l2.1 2.1 4-4.2" />
+    </>
+  )}
+
+  {name === 'wrench' && (
+    <path d="M15.4 3.5a4.6 4.6 0 0 0 5.1 5.1L11 18.1a2.6 2.6 0 1 1-3.7-3.7z" />
+  )}
+
+  {name === 'heart' && (
+    <path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z" />
+  )}
+
+  {name === 'chat' && (
+    <path d="M4.5 5.5h15A1.5 1.5 0 0 1 21 7v8a1.5 1.5 0 0 1-1.5 1.5H10l-5.5 4v-4A1.5 1.5 0 0 1 3 15V7a1.5 1.5 0 0 1 1.5-1.5z" />
+  )}
+
+  {name === 'clock' && (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </>
+  )}
+
+  {name === 'pin' && (
+    <>
+      <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" />
+      <circle cx="12" cy="11" r="2.2" />
+    </>
+  )}
+
+  {name === 'check' && <path d="M5 12.5l4.5 4.5L19 7.5" />}
+
+  {name === 'arrow-right' && <path d="M5 12h14M13 6l6 6-6 6" />}
+
+  {name === 'phone' && (
+    <path d="M6.5 3.5h2l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v2a2 2 0 0 1-2.2 2A16 16 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z" />
+  )}
+
+  {name === 'mail' && (
+    <>
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+      <path d="M4 7l8 6 8-6" />
+    </>
+  )}
+</svg>

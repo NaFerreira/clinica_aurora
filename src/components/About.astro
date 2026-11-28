@@ -1,0 +1,99 @@
+---
+import { clinic } from '../data/clinic';
+---
+
+<section id="clinica" class="bg-surface/60 px-5 py-20 sm:px-8 lg:py-28">
+  <div
+    class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16"
+  >
+    <!-- Visual: fachada da clínica em SVG -->
+    <div class="relative mx-auto w-full max-w-sm">
+      <div
+        class="relative aspect-4/5 overflow-hidden rounded-[2.5rem] border border-line bg-gradient-to-br from-canvas via-brand-tint/60 to-cream shadow-soft"
+      >
+        <div
+          aria-hidden="true"
+          class="absolute -left-16 -top-16 size-56 rounded-full bg-brand-soft/25 blur-2xl"
+        >
+        </div>
+
+        <svg
+          viewBox="0 0 200 170"
+          class="absolute inset-x-6 bottom-8 top-8 h-auto w-[calc(100%-3rem)] text-brand"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <!-- Fachada -->
+          <rect x="34" y="62" width="132" height="88" rx="8"></rect>
+          <!-- Toldo -->
+          <path d="M24 62h152"></path>
+          <path d="M24 62l10-16h132l10 16"></path>
+          <!-- Placa -->
+          <path d="M100 30v16"></path>
+          <circle cx="100" cy="24" r="7"></circle>
+          <path d="M97 24h6M100 21v6"></path>
+          <!-- Porta -->
+          <rect x="82" y="108" width="36" height="42" rx="4"></rect>
+          <path d="M100 108v42"></path>
+          <!-- Janelas -->
+          <rect x="48" y="80" width="24" height="20" rx="3"></rect>
+          <rect x="128" y="80" width="24" height="20" rx="3"></rect>
+          <!-- Base -->
+          <path d="M20 150h160"></path>
+        </svg>
+      </div>
+
+      <!-- Selo -->
+      <div
+        class="absolute -bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-line bg-canvas px-5 py-2.5 shadow-card"
+      >
+        <span class="size-2 rounded-full bg-brand"></span>
+        <span class="text-xs font-semibold uppercase tracking-[0.14em] text-ink">
+          Desde {clinic.foundedYear}
+        </span>
+      </div>
+    </div>
+
+    <!-- Texto -->
+    <div>
+      <p class="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-brand-dark">
+        Nossa história
+      </p>
+
+      <h2 class="mt-4 max-w-xl text-3xl leading-tight text-ink text-balance sm:text-4xl">
+        Uma clínica de bairro que cresceu sem perder o jeito de conversar.
+      </h2>
+
+      {
+        clinic.history.map((paragraph, index) => (
+          <p
+            class:list={[
+              'max-w-xl text-base leading-relaxed text-muted text-pretty',
+              index === 0 ? 'mt-5' : 'mt-4',
+            ]}
+          >
+            {paragraph}
+          </p>
+        ))
+      }
+
+      <!-- Números -->
+      <div class="mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-6">
+        {
+          clinic.stats.map((stat) => (
+            <div>
+              <p class="font-display text-2xl leading-none text-brand">{stat.value}</p>
+              <p class="mt-1.5 text-[0.68rem] uppercase leading-snug tracking-[0.12em] text-muted">
+                {stat.label}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

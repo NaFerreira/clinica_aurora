@@ -1,0 +1,59 @@
+---
+import { clinic } from '../data/clinic';
+import Icon from './Icon.astro';
+---
+
+<section id="servicos" class="px-5 py-20 sm:px-8 lg:py-28">
+  <div class="mx-auto max-w-6xl">
+    <!-- Cabeçalho -->
+    <div class="max-w-2xl">
+      <p class="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-brand-dark">
+        O que cuidamos
+      </p>
+      <h2 class="mt-4 text-3xl leading-tight text-ink text-balance sm:text-4xl">
+        Cinco cuidados, um só lugar.
+      </h2>
+      <p class="mt-4 text-lg leading-relaxed text-muted text-pretty">
+        Da limpeza de rotina ao aparelho que precisa de ajuste: você resolve tudo na mesma
+        clínica, com o mesmo time acompanhando o seu histórico.
+      </p>
+    </div>
+
+    <!-- Cards -->
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        clinic.services.map((service) => (
+          <article class="group flex flex-col rounded-3xl border border-line bg-canvas p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-soft hover:shadow-card">
+            <span class="grid size-11 place-items-center rounded-2xl bg-brand-tint text-brand transition-colors group-hover:bg-brand group-hover:text-white">
+              <Icon name={service.icon} class="size-5" />
+            </span>
+            <h3 class="mt-5 text-xl text-ink">{service.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{service.text}</p>
+          </article>
+        ))
+      }
+
+      <!-- Card de fechamento: preenche a grade 3x2 -->
+      <article
+        class="flex flex-col justify-between rounded-3xl bg-brand p-6 text-white shadow-card"
+      >
+        <div>
+          <p class="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-brand-tint">
+            Não sabe por onde começar?
+          </p>
+          <h3 class="mt-4 text-2xl text-white">Comece pela avaliação.</h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/95">
+            A gente olha o conjunto e te diz o que é prioridade — e o que pode esperar.
+          </p>
+        </div>
+        <a
+          href="#contato"
+          class="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-brand transition-colors hover:bg-brand-tint"
+        >
+          Agendar avaliação
+          <Icon name="arrow-right" class="size-4" />
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
